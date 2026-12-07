@@ -1,8 +1,10 @@
+import { SizeEnum } from '../../enums/SizeEnum';
 import { DropdownVariantEnum } from './DropdownVariantEnum';
 import { Ref } from 'react';
 interface IUseDropdownProps {
     variant: DropdownVariantEnum;
     color?: string;
+    size: SizeEnum;
     forwardedRef: Ref<{
         close: () => void;
     }>;
@@ -28,5 +30,6 @@ export declare const useDropdown: (props: IUseDropdownProps) => {
         } | undefined;
     };
     customClass: string;
+    sizeClass: string;
 };
 export {};

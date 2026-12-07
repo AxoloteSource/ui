@@ -1,13 +1,13 @@
-import { useClass as b } from "../../hooks/useClass.js";
-import { useState as o, useEffect as w, useImperativeHandle as y } from "react";
-import { usePopper as C } from "react-popper";
-import { buttonClasses as R } from "../Buttons/useButton.js";
-const g = {
-  ...R,
+import { useClass as w } from "../../hooks/useClass.js";
+import { useState as o, useEffect as y, useImperativeHandle as R } from "react";
+import { usePopper as g } from "react-popper";
+import { buttonClasses as z, buttonSizeClasses as x } from "../Buttons/useButton.js";
+const D = {
+  ...z,
   points: "points-class",
   "points-alt": "points-alt-class"
-}, h = (c) => {
-  const { variant: i, color: l, forwardedRef: a } = c, { customClass: m } = b(g, i, l), [f, s] = o(!1), [e, p] = o(null), [t, u] = o(null), { styles: d, attributes: E } = C(e, t, {
+}, k = (i) => {
+  const { variant: c, color: l, size: a, forwardedRef: m } = i, { customClass: f } = w(D, c, l), p = x[a], [u, s] = o(!1), [e, d] = o(null), [t, E] = o(null), { styles: b, attributes: v } = g(e, t, {
     placement: "bottom-end",
     strategy: "fixed",
     modifiers: [
@@ -19,31 +19,32 @@ const g = {
       }
     ]
   });
-  return w(() => {
-    const n = (v) => {
-      const r = v.target;
+  return y(() => {
+    const n = (C) => {
+      const r = C.target;
       e?.contains(r) || t?.contains(r) || s(!1);
     };
     return document.addEventListener("mousedown", n), () => {
       document.removeEventListener("mousedown", n);
     };
-  }, [e, t]), y(a, () => ({
+  }, [e, t]), R(m, () => ({
     close() {
       s(!1);
     }
   })), {
     referenceRef: { current: e },
     setVisibility: s,
-    visibility: f,
+    visibility: u,
     popperRef: { current: t },
-    setReferenceElement: p,
-    setPopperElement: u,
-    styles: d,
-    attributes: E,
-    customClass: m
+    setReferenceElement: d,
+    setPopperElement: E,
+    styles: b,
+    attributes: v,
+    customClass: f,
+    sizeClass: p
   };
 };
 export {
-  g as classes,
-  h as useDropdown
+  D as classes,
+  k as useDropdown
 };

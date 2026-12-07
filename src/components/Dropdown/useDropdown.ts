@@ -1,7 +1,8 @@
 import { useClass } from '../../hooks/useClass'
 import { useEffect, useImperativeHandle, useState } from 'react'
 import { usePopper } from 'react-popper'
-import { buttonClasses } from '../Buttons/useButton'
+import { SizeEnum } from '../../enums/SizeEnum'
+import { buttonClasses, buttonSizeClasses } from '../Buttons/useButton'
 import { DropdownVariantEnum } from './DropdownVariantEnum'
 
 import type { Ref } from 'react'
@@ -9,6 +10,7 @@ import type { Ref } from 'react'
 interface IUseDropdownProps {
   variant: DropdownVariantEnum
   color?: string
+  size: SizeEnum
   forwardedRef: Ref<{ close: () => void }>
 }
 
@@ -19,8 +21,9 @@ export const classes: Record<DropdownVariantEnum, string> = {
 }
 
 export const useDropdown = (props: IUseDropdownProps) => {
-  const { variant, color, forwardedRef } = props
+  const { variant, color, size, forwardedRef } = props
   const { customClass } = useClass(classes, variant, color)
+  const sizeClass = buttonSizeClasses[size]
   const [visibility, setVisibility] = useState(false)
   const [referenceElement, setReferenceElement] = useState<HTMLElement | null>(null)
   const [popperElement, setPopperElement] = useState<HTMLElement | null>(null)
@@ -69,6 +72,7 @@ export const useDropdown = (props: IUseDropdownProps) => {
     setPopperElement,
     styles,
     attributes,
-    customClass
+    customClass,
+    sizeClass
   }
 }
