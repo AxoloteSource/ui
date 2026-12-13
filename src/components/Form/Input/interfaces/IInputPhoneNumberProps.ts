@@ -7,4 +7,5 @@ export interface IInputPhoneNumberProps<T> {
   formik: FormikProps<T>
   label?: string
   disabled?: boolean
+  invalidLengthMessage?: string
 }

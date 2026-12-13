@@ -3,6 +3,7 @@ import { IOptions } from './interfaces/IOptions'
 import { WrapInput } from '../WrapInput'
 import { Field } from 'formik'
 import Select, { components, type DropdownIndicatorProps, type GroupBase } from 'react-select'
+import { selectClassNames } from './selectClassNames'
 import { useInputSelect } from './useInputSelect'
 
 const LoadingDropdownIndicator = (props: DropdownIndicatorProps<IOptions, boolean, GroupBase<IOptions>>) => {
@@ -68,27 +69,7 @@ const InputSelect = <T extends object>(props: ISelect<T>) => {
             styles={{
               menuPortal: (base) => ({ ...base, zIndex: 9999 })
             }}
-            classNames={{
-              control: (state) =>
-                `form-input p-0! border-[var(--border)]! bg-[var(--input-background)]! shadow-[var(--input-shadow)] ${state.isFocused ? ' border-[var(--primary)]! shadow-none!' : ''}`,
-              menu: () => 'mt-1! p-1! bg-[var(--input-background)]! rounded-lg! shadow-lg! z-[9999]!',
-              option: (state) =>
-                `cursor-pointer! select-none! rounded-md! p-2! ${
-                  state.isSelected
-                    ? 'bg-blue-500! text-white!'
-                    : state.isFocused
-                      ? 'bg-[var(--background)]! text-[var(--text)]!'
-                      : 'text-black! dark:text-gray-200!'
-                }`,
-              singleValue: () => 'text-[var(--text)]!',
-              placeholder: () => 'text-gray-400! dark:text-white-dark',
-              dropdownIndicator: () => 'text-gray-400! dark:text-white-dark',
-              indicatorSeparator: () => 'hidden!',
-              menuList: () => 'p-2!',
-              input: () => 'text-black! dark:text-white-dark!',
-              loadingIndicator: () => 'text-blue-500! dark:text-blue-400!',
-              loadingMessage: () => 'text-gray-600! dark:text-gray-300! p-2!'
-            }}
+            classNames={selectClassNames}
           />
         )}
       </Field>

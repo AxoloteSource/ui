@@ -6,4 +6,5 @@ export interface PhoneFieldProps<V = unknown, FormValues = Record<string, unknow
   meta: FieldMetaProps<V>
   nameCode: string
   country: string
+  disabled?: boolean
 }

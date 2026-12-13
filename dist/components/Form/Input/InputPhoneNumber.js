@@ -1,25 +1,30 @@
-import { jsxs as n, jsx as s } from "react/jsx-runtime";
-import b from "clsx";
-import { Field as c } from "formik";
-import { PhoneField as u } from "./partials/PhoneField.js";
-const N = (a) => {
-  const { label: t, name: r, formik: e, disabled: i = !1, nameCode: o, country: l = "mx" } = a, m = b({
+import { jsxs as d, jsx as n } from "react/jsx-runtime";
+import f from "clsx";
+import { Field as p } from "formik";
+import { getCountryByDialCode as v, getCountryByIso2 as b } from "./partials/countries.js";
+import { PhoneField as C } from "./partials/PhoneField.js";
+const N = "El número no tiene una longitud válida para el país seleccionado", L = (m) => {
+  const {
+    label: s,
+    name: r,
+    formik: e,
+    disabled: c = !1,
+    nameCode: o,
+    country: i = "mx",
+    invalidLengthMessage: u = N
+  } = m, h = f({
     "has-error": e.submitCount && (e.errors[r] || e.errors[o])
-  });
-  return /* @__PURE__ */ n("div", { className: m, children: [
-    t && /* @__PURE__ */ s("label", { htmlFor: r, children: t }),
-    /* @__PURE__ */ s(
-      c,
-      {
-        type: "tel",
-        disabled: i,
-        name: r,
-        id: r,
-        className: "form-input disabled:pointer-events-none disabled:bg-[#eee] dark:disabled:bg-[#1b2e4b]",
-        children: (d) => /* @__PURE__ */ s(u, { ...d, nameCode: o, country: l })
-      }
-    ),
-    e.submitCount && (e.errors[r] || e.errors[o]) ? /* @__PURE__ */ n("div", { className: "text-danger mt-1", children: [
+  }), g = v(String(e.values[o] ?? "")) ?? b(i);
+  return /* @__PURE__ */ d("div", { className: h, children: [
+    s && /* @__PURE__ */ n("label", { htmlFor: r, children: s }),
+    /* @__PURE__ */ n(p, { name: r, validate: (t) => {
+      const l = String(t ?? "").replace(/\D/g, "");
+      if (!l) return;
+      const a = g?.lengths ?? [];
+      if (!(!a.length || a.includes(l.length)))
+        return u;
+    }, children: (t) => /* @__PURE__ */ n(C, { ...t, nameCode: o, country: i, disabled: c }) }),
+    e.submitCount && (e.errors[r] || e.errors[o]) ? /* @__PURE__ */ d("div", { className: "text-danger mt-1", children: [
       e.errors[r],
       " ",
       e.errors[o]
@@ -27,5 +32,5 @@ const N = (a) => {
   ] });
 };
 export {
-  N as default
+  L as default
 };
